@@ -398,41 +398,6 @@ fprintf('noisy_yes.wav - 加噪语音\n');
 fprintf('filtered_iir_yes.wav - IIR滤波后语音\n');
 fprintf('filtered_fir_yes.wav - FIR滤波后语音\n');
 
-fprintf('\n=== 听觉测试命令 ===\n');
-fprintf('sound(clean, Fs);        %% 原始语音\n');
-fprintf('pause(%.1f);\n', length(clean)/Fs + 0.5);
-fprintf('sound(noisy, Fs);        %% 加噪语音\n');
-fprintf('pause(%.1f);\n', length(noisy)/Fs + 0.5);
-fprintf('sound(filtered_iir, Fs); %% IIR滤波后语音\n');
-fprintf('pause(%.1f);\n', length(filtered_iir)/Fs + 0.5);
-fprintf('sound(filtered_fir, Fs); %% FIR滤波后语音\n');
-
-%% IX. 项目总结
-fprintf('\n=== 窗函数对比总结 ===\n');
-fprintf('矩形窗: 主瓣最窄，但旁瓣衰减较差，频谱泄露严重\n');
-fprintf('汉明窗: 主瓣较宽，旁瓣衰减较好，综合性能优秀\n');
-fprintf('汉宁窗: 旁瓣衰减优于汉明窗，但主瓣更宽\n');
-fprintf('布莱克曼窗: 旁瓣衰减最好，但主瓣最宽\n');
-
-fprintf('\n=== IIR与FIR滤波器对比总结 ===\n');
-fprintf('IIR滤波器优点:\n');
-fprintf('  - 阶数低，计算效率高\n');
-fprintf('  - 相同性能下所需的阶数远低于FIR\n');
-fprintf('  - 过渡带较陡峭\n');
-fprintf('IIR滤波器缺点:\n');
-fprintf('  - 相位响应非线性\n');
-fprintf('  - 可能稳定性问题\n');
-fprintf('  - 群延迟随频率变化\n\n');
-
-fprintf('FIR滤波器优点:\n');
-fprintf('  - 线性相位响应\n');
-fprintf('  - 绝对稳定\n');
-fprintf('  - 设计灵活\n');
-fprintf('FIR滤波器缺点:\n');
-fprintf('  - 阶数高，计算量大\n');
-fprintf('  - 过渡带相对较宽\n');
-fprintf('  - 需要更多内存\n');
-
 fprintf('\n=== 性能对比 ===\n');
 fprintf('IIR滤波器: SNR改善 = %.2f dB\n', SNR_improvement_iir);
 fprintf('FIR滤波器: SNR改善 = %.2f dB\n', SNR_improvement_fir);
@@ -446,3 +411,4 @@ fprintf('图11-14: IIR滤波器特性\n');
 fprintf('图15-19: FIR滤波器特性\n');
 fprintf('图20-26: 滤波效果分析\n');
 fprintf('图27-28: IIR与FIR滤波器对比\n');
+
